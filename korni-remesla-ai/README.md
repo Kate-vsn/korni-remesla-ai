@@ -31,7 +31,7 @@ korni-remesla-ai/
 ### 1. Клонирование и установка зависимостей:
 
 ```bash 
-git clone <url-вашего-репозитория>
+git clone https://github.com/Kate-vsn/korni-remesla-ai.git
 cd korni-remesla-ai
 pip install -r requirements.txt
 ```
