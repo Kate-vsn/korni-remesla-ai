@@ -1,0 +1,62 @@
+{
+  "verifier": {
+    "out_of_scope_threshold": 0.15,
+    "unsupported_claim_threshold": 0.35,
+    "review_confidence_threshold": 0.75,
+    "ambiguity_penalty": 0.15,
+    "min_token_length": 3,
+    "safety_rules": [
+      {
+        "id": "glue_gun_adult_only",
+        "kb_markers": ["клеев", "пистолет", "взросл"],
+        "target_tokens": ["пистолет", "клеев"],
+        "forbidden_patterns": [
+          "дет[иьям]*\\s+(?:могут|разреш|самостоятельн|сами)",
+          "самостоятельн[оая]*\\s+(?:пользоват|работ|клеи)",
+          "без\\s+взросл"
+        ],
+        "detail": "Нарушение ТБ: клеевым пистолетом может пользоваться только взрослый."
+      },
+      {
+        "id": "knife_direction",
+        "kb_markers": ["нож", "остри", "от", "себя"],
+        "target_tokens": ["нож", "остри"],
+        "forbidden_patterns": [
+          "на\\s+себя",
+          "к\\s+себе"
+        ],
+        "detail": "Нарушение ТБ: нож необходимо держать остриём от себя."
+      },
+      {
+        "id": "gloves_required",
+        "kb_markers": ["перчатк"],
+        "target_tokens": ["перчатк"],
+        "forbidden_patterns": [
+          "без\\s+перчаток"
+        ],
+        "detail": "Нарушение ТБ: работа требует использования защитных перчаток."
+      }
+    ],
+    "synonyms": {
+      "наждачк": "наждачн",
+      "мин": "минут"
+    }
+  },
+  "recommender": {
+    "weights": {
+      "age": 0.45,
+      "duration": 0.40,
+      "tools": 0.15
+    },
+    "max_duration_diff_minutes": 60,
+    "large_group_threshold": 20,
+    "subgroup_recommendation_threshold": 10
+  },
+  "materials": {
+    "large_group_threshold": 20,
+    "rounding_decimals": 1,
+    "material_name_corrections": {
+      "кора елы": "Кора ели"
+    }
+  }
+}
